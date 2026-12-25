@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#161e34" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>给大人的小星球 · 等风港 — Little Planet: Waiting Harbor</title>
+    <meta name="description" content="有些答案很大，只能放在很小的星球上。走进蓝调暮色里的等风港，提着暖灯散步，听见松手之后真正进来的海风。" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <style>
+      #first-load {
+        position: fixed; inset: 0; z-index: 1000;
+        display: grid; place-items: center;
+        background: radial-gradient(circle at 50% 38%, #263b5a, #141c30 78%);
+        color: #efe5cc;
+        font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+        transition: opacity .22s ease, visibility .22s;
+      }
+      #first-load.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      .load-scene { width: min(84vw, 360px); text-align: center; }
+      .load-kicker { color: #e8be6b; font-size: 12px; letter-spacing: .34em; font-weight: 600; }
+      .load-title { margin: 8px 0 4px; font-size: clamp(30px, 8vw, 44px); letter-spacing: .16em; color: #f7eed9; text-shadow: 0 2px 14px rgba(255, 198, 102, .25); }
+      .load-english { font: 600 10px/1.4 ui-monospace, monospace; letter-spacing: .28em; color: #95b8c7; }
+      .load-art { width: 100%; max-width: 240px; margin: 18px auto 8px; display: block; overflow: visible; }
+      .load-orbit { transform-origin: 120px 100px; animation: lph-orbit 22s linear infinite; }
+      @keyframes lph-orbit { to { transform: rotate(360deg); } }
+      .load-bottom { display: flex; align-items: center; gap: 12px; margin: 12px auto 0; max-width: 240px; }
+      .load-track { height: 3px; background: rgba(182, 206, 218, .22); flex: 1; border-radius: 2px; overflow: hidden; }
+      .load-track i { display: block; width: var(--first-progress, 0%); height: 100%; background: #f2be62; transition: width .35s ease; }
+      .load-percent { color: #f2be62; font: 700 12px ui-monospace, monospace; min-width: 3em; text-align: right; }
+      .load-message { min-height: 1.8em; margin: 12px 0 0; color: #b8ced7; font-size: 13px; letter-spacing: .06em; }
+      @media (prefers-reduced-motion: reduce) { #first-load, .load-track i { transition: none; } .load-orbit { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="first-load" role="status" aria-live="polite">
+      <div class="load-scene">
+        <div class="load-kicker">给大人的小星球</div>
+        <h1 class="load-title">等风港</h1>
+        <div class="load-english">WAITING HARBOR</div>
+        <svg class="load-art" viewBox="0 0 240 200" aria-hidden="true">
+          <circle cx="120" cy="100" r="78" fill="none" stroke="rgba(224,202,150,.3)" stroke-width="1" stroke-dasharray="3 6" />
+          <circle cx="120" cy="100" r="52" fill="#2c5364" stroke="#18263a" stroke-width="2.5" />
+          <path d="M74 116 Q102 98 126 112 T168 106 A52 52 0 0 1 74 116 Z" fill="#4696a2" opacity=".88" />
+          <path d="M98 76 L104 52 L112 52 L116 76 Z" fill="#e4d5b7" stroke="#18263a" stroke-width="2" />
+          <circle cx="108" cy="48" r="6" fill="#ffcf70" />
+          <g class="load-orbit">
+            <circle cx="120" cy="22" r="9" fill="#c7ecec" />
+            <ellipse cx="120" cy="22" rx="16" ry="4" fill="none" stroke="#dceff0" stroke-width="1.2" opacity=".7" />
+          </g>
+        </svg>
+        <div class="load-bottom"><div class="load-track"><i></i></div><span class="load-percent">0%</span></div>
+        <p class="load-message">港湾的灯火正在亮起……</p>
+      </div>
+    </div>
+    <div id="world"></div>
+    <div id="ui"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

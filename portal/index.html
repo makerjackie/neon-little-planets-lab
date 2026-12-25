@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Neon Little Planets Lab · 3D 小星球实验归档</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1a2944 0%, #0c1220 70%);
+    color: #f3ecd9; min-height: 100vh; padding: 32px 20px 56px;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .04em; }
+  .sub { margin: 0; font-size: 14px; color: #9db4c7; }
+  .links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill {
+    font-size: 13px; color: #f6c963; background: rgba(246,201,99,.12);
+    border: 1px solid rgba(246,201,99,.32); padding: 6px 14px; border-radius: 999px;
+    text-decoration: none;
+  }
+  .pill.gh { color: #dbe7f3; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+  .pill.gh:hover { border-color: rgba(255,255,255,.45); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 28px; }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: rgba(16, 25, 44, .82); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px; overflow: hidden; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(255, 206, 94, .65); box-shadow: 0 18px 40px rgba(0,0,0,.38); }
+  .thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #121a2d; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .title { font-size: 18px; font-weight: 700; }
+  .desc { margin: 0; font-size: 13px; color: #a7bacb; line-height: 1.55; }
+  .cta {
+    margin-top: auto; display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    background: linear-gradient(135deg, #ffd15c, #f0a738); color: #192030;
+  }
+  .card.ink .cta { background: linear-gradient(135deg, #d74b38, #b53022); color: #fff7ec; }
+  .card.del .cta { background: linear-gradient(135deg, #ffd335, #f5b316); color: #171d2c; }
+  .theater {
+    background: rgba(10, 16, 30, .78); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.42);
+  }
+  .theater-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .theater-head strong { font-size: 15px; }
+  .theater-head span { font-size: 13px; color: #9db7c9; }
+  video { display: block; width: 100%; max-height: 58vh; background: #070b14; }
+  footer { margin-top: 24px; text-align: center; font-size: 12px; color: #7e95aa; }
+  footer a { color: #bcd2e6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Neon Little Planets Lab</h1>
+      <p class="sub">2026-12-25 · Gemini Neon 3D 球面小星球能力实测与归档</p>
+    </div>
+    <div class="links">
+      <span class="pill">3 颗可玩 3D 小星球</span>
+      <a class="pill gh" href="https://github.com/makerjackie/neon-little-planets-lab" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
+    </div>
+  </header>
+
+  <section class="grid">
+    <a class="card" href="./harbor/">
+      <img class="thumb" src="./media/thumbs/harbor.jpg" alt="等风港" />
+      <div class="body">
+        <div class="title">给大人的小星球 · 等风港</div>
+        <p class="desc">蓝调暮色港湾 · 提灯呼风 · 山顶折纸滑翔翼 · 放发光纸船 · 撸橘猫与自定义船票</p>
+        <div class="cta">进入等风港 →</div>
+      </div>
+    </a>
+    <a class="card ink" href="./xiaomo/">
+      <img class="thumb" src="./media/thumbs/xiaomo.jpg" alt="小墨水墨屋顶猫星球" />
+      <div class="body">
+        <div class="title">小墨 · 水墨屋顶猫星球</div>
+        <p class="desc">宋明黛瓦马头墙 · 踩瓦墨脚印 · 巨型竹节毛笔桥 · 四猫独立任务与五猫观月长卷</p>
+        <div class="cta">进入小墨星球 →</div>
+      </div>
+    </a>
+    <a class="card del" href="./delivery/">
+      <img class="thumb" src="./media/thumbs/delivery.jpg" alt="深夜外卖模拟小星球" />
+      <div class="body">
+        <div class="title">深夜外卖模拟小星球 · 袋鼠快送</div>
+        <p class="desc">77 栋连排深夜街区 · 流动车流超车 · 侧撑泊车爬楼 · 语音派单与午夜爆单高峰</p>
+        <div class="cta">开工送外卖 →</div>
+      </div>
+    </a>
+  </section>
+
+  <section class="theater">
+    <div class="theater-head">
+      <strong>《给大人的小星球 · 等风港》实机宣传片（低清归档版）</strong>
+      <span>480p · 33.8 秒 · 16 组卡拍快剪</span>
+    </div>
+    <video src="./media/waiting-harbor-trailer-low.mp4" controls playsinline preload="metadata"></video>
+  </section>
+
+  <footer>
+    归档日期：2026-12-25 · 完整实验复盘与对话记录见
+    <a href="https://github.com/makerjackie/neon-little-planets-lab/blob/main/docs/conversation-log.md" target="_blank" rel="noopener">docs/conversation-log.md</a>
+  </footer>
+</div>
+</body>
+</html>
